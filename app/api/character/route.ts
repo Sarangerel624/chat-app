@@ -1,0 +1,17 @@
+import { prisma } from "@/lib/db";
+import { NextRequest, NextResponse } from "next/server";
+
+export const POST = async (req: NextRequest) => {
+  const body = await req.json();
+
+  const { name, systemPrompt } = body;
+
+  const createdAiModel = await prisma.character.create({
+    data: {
+      name,
+      systemPrompt,
+    },
+  });
+
+  return NextResponse.json(createdAiModel);
+};
